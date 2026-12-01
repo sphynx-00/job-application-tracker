@@ -42,7 +42,7 @@ export default function DashboardPage({ applications, interviews }) {
 
       <main className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 lg:gap-8 lg:px-6 lg:py-12">
         {/* BAND 3: 2 columns on phones, 4 from 1024px */}
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-5 lg:gap-4 xl:gap-6">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 md:gap-4 lg:grid-cols-5 lg:gap-4 xl:gap-6">
           <StatCard
             label="Applications"
             value={stats.applications}
@@ -80,7 +80,7 @@ export default function DashboardPage({ applications, interviews }) {
         </div>
 
         {/* BAND 4: stacked on phones, side by side from 1024px */}
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2">
           <SectionCard icon={Calendar} tone="blue" title="Upcoming Interviews">
             {upcoming.length > 0 ? (
               upcoming.map((interview) => (
