@@ -14,13 +14,49 @@ export default function App() {
   const [applications, setApplications] = useState(sampleApplications);
   const [interviews] = useState(sampleInterviews);
   const [showForm, setShowForm] = useState(false);
+  const [editingJob, setEditingJob] = useState(null);
   const [notice, setNotice] = useState("");
   const [savedJobIds, setSavedJobIds] = useState([]);
 
-  function handleSaveJob(job) {
-    setApplications((current) => [job, ...current]);
+  function closeForm() {
     setShowForm(false);
-    setNotice(`Added ${job.title} at ${job.company}`);
+    setEditingJob(null);
+  }
+
+  // The Add Job button: closes the form, or opens it empty (even if you were editing).
+  function toggleAddForm() {
+    if (editingJob) {
+      setEditingJob(null);
+      setShowForm(true);
+      return;
+    }
+    setShowForm((open) => !open);
+  }
+
+  // The same form saves both a new application and an edited one.
+  function handleSaveJob(job) {
+    if (editingJob) {
+      setApplications((current) =>
+        current.map((a) => (a.id === job.id ? job : a)),
+      );
+      setNotice(`Updated ${job.title} at ${job.company}`);
+    } else {
+      setApplications((current) => [job, ...current]);
+      setNotice(`Added ${job.title} at ${job.company}`);
+    }
+    closeForm();
+  }
+
+  function handleEdit(job) {
+    setShowForm(false);
+    setEditingJob(job);
+    window.scrollTo({ top: 0, behavior: "smooth" }); // the form drops down at the top
+  }
+
+  function handleDelete(job) {
+    setApplications((current) => current.filter((a) => a.id !== job.id));
+    if (editingJob?.id === job.id) setEditingJob(null);
+    setNotice(`Deleted ${job.title} at ${job.company}`);
   }
 
   // Bookmark a job from the search page, or remove the bookmark.
@@ -57,16 +93,18 @@ export default function App() {
   return (
     <div className="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
       <TopNav
-        onAddJob={() => setShowForm((open) => !open)}
+        onAddJob={toggleAddForm}
         addOpen={showForm}
         theme={theme}
         onToggleTheme={toggleTheme}
       />
 
-      {showForm && (
+      {(showForm || editingJob) && (
         <AddJobForm
+          key={editingJob?.id ?? "new"}
+          job={editingJob ?? undefined}
           onSave={handleSaveJob}
-          onCancel={() => setShowForm(false)}
+          onCancel={closeForm}
         />
       )}
 
@@ -82,7 +120,13 @@ export default function App() {
         />
         <Route
           path="/applications"
-          element={<ApplicationsPage applications={applications} />}
+          element={
+            <ApplicationsPage
+              applications={applications}
+              onEdit={handleEdit}
+              onDelete={handleDelete}
+            />
+          }
         />
         <Route
           path="/search"
