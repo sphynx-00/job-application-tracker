@@ -36,6 +36,8 @@ export const sampleApplications = [
     company: "Google",
     status: "rejected",
     appliedAt: daysAgo(92),
+    salaryMin: 850000,
+    salaryMax: 1050000,
   },
   {
     id: "a3",
