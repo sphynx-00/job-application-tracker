@@ -14,7 +14,7 @@ export default function ApplicationActions({ title, confirming, onEdit, onAskDel
         onKeyDown={(event) => event.key === "Escape" && onCancelDelete()}
         className="mt-3 flex flex-wrap items-center gap-2 border-t border-gray-100 pt-3 dark:border-gray-800"
       >
-        <span className="mr-1 text-sm text-gray-700 dark:text-gray-300">Delete this application?</span>
+        <span className="w-full text-sm text-gray-700 dark:text-gray-300 @min-[22rem]:mr-1 @min-[22rem]:w-auto">Delete this application?</span>
         <button
           type="button"
           onClick={onConfirmDelete}
